@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office screen: time, weather and quote of the day</title>
+<meta name="claude:search" content="An office TV display. The left side shows a large clock, the date and live Dubai weather. The right side shows a new life and motivation quote every day. Dark sunrise look, built to fill a wide screen. Similar to a digital signage or lobby display.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1a22; --panel:#15262f; --ink:#eaf1f4; --muted:#93a6b2; --line:#26404d; --sun:#f2b84b; --sky:#7fc4cf;
+  --glow1:#6b4d1c; --glow2:#6b3a2a;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+.tv{display:grid;grid-template-columns:109fr 19fr 62fr;height:100vh;width:100vw}
+.right{order:1}.gap{order:2}.left{order:3}
+.gap{background:var(--bg);order:2}
+.left{order:3;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;padding:4.5vh 2vw 4.5vh 2vw;background:var(--bg)}
+.clock{display:flex;align-items:baseline;gap:1.4vw;font-family:var(--serif);font-weight:600;line-height:1}
+#time{font-size:min(8vw,22vh);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#ampm{font-size:min(2.2vw,5vh);color:var(--sun);font-family:var(--sans);font-weight:500}
+#wd{font-family:var(--serif);font-weight:600;font-size:min(3vw,7vh);line-height:1.1}
+#dm{color:var(--muted);font-size:min(1.7vw,4vh);margin-top:.6vh}
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:1.2vw;padding:2vh 1.4vw;border:1px solid var(--line);border-radius:1.6vw;background:var(--panel)}
+#wi{font-size:min(4vw,9vh);line-height:1}
+#wt{font-family:var(--serif);font-weight:600;font-size:min(4.2vw,9vh);line-height:1}
+#wc{font-size:min(1.5vw,3.6vh);color:var(--sky);font-weight:500;margin-top:.6vh}
+#wm{margin-left:auto;text-align:right;color:var(--muted);font-size:min(1.2vw,2.8vh);line-height:1.5}
+#wcity{color:var(--muted);font-size:min(1.1vw,2.6vh)}
+.right{order:1;position:relative;display:flex;flex-direction:column;justify-content:center;padding:4vh 5vw;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 120%,var(--glow2),transparent 60%),radial-gradient(80% 55% at 50% 115%,var(--glow1),transparent 65%),var(--panel)}
+#when{color:var(--muted);font-size:min(1.6vw,3.6vh);margin:0 0 2.4vh}
+#qtext{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,5vw,12vh);line-height:1.2;letter-spacing:-.01em;margin:0 0 2.8vh}
+#qby{color:var(--sky);font-weight:500;font-size:min(2.2vw,5vh);margin:0}
+.fs{position:absolute;right:1vw;bottom:1.6vh;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);opacity:0;transition:opacity .3s;cursor:pointer;display:flex;align-items:center;justify-content:center}
+body:hover .fs,.fs:focus-visible{opacity:.7}
+.fs svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (max-width:820px){
+  body{overflow:auto}.tv{grid-template-columns:1fr;height:auto;min-height:100vh}.gap{display:none}.left,.right{order:0}
+  #time{font-size:26vw}#ampm{font-size:6vw}#wd{font-size:9vw}#dm{font-size:5vw}
+  #wi,#wt{font-size:12vw}#wc{font-size:4.4vw}#wm{font-size:3.4vw}#wcity{font-size:3vw}
+  #qtext{font-size:7vw}#qby{font-size:4vw}#when{font-size:3.2vw}.left{order:1;gap:4vh}.right{order:2;padding:6vh 6vw}
+}
+</style>
+</head>
+<body>
+<main class="tv">
+  <section class="left" aria-label="Time, date and weather">
+    <div class="clock"><span id="time">--:--</span><span id="ampm"></span></div>
+    <div><div id="wd"></div><div id="dm"></div></div>
+    <div class="wx" aria-label="Weather in Dubai">
+      <div id="wi" aria-hidden="true">⛅</div>
+      <div><div id="wt">--°</div><div id="wc">Loading weather</div></div>
+      <div id="wm"><div id="wcity">Dubai</div><div id="wh"></div><div id="wl"></div></div>
+    </div>
+  </section>
+  <div class="gap" aria-hidden="true"></div>
+  <section class="right" aria-label="Quote of the day">
+    <p id="when"></p>
+    <blockquote style="margin:0"><p id="qtext"></p><p id="qby"></p></blockquote>
+    <button class="fs" id="fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </section>
+</main>
+<script>
+const A=[
+["The only way to do great work is to love what you do.","Steve Jobs","Motivation"],
+["Whether you think you can, or you think you can’t, you’re right.","Henry Ford","Motivation"],
+["You miss 100% of the shots you don’t take.","Wayne Gretzky","Motivation"],
+["Well done is better than well said.","Benjamin Franklin","Motivation"],
+["Discipline is the bridge between goals and accomplishment.","Jim Rohn","Motivation"],
+["Start where you are. Use what you have. Do what you can.","Arthur Ashe","Motivation"],
+["The journey of a thousand miles begins with a single step.","Lao Tzu","Motivation"],
+["Act as if what you do makes a difference. It does.","William James","Motivation"],
+["The best time to plant a tree was twenty years ago. The second best time is now.","Chinese proverb","Motivation"],
+["It always seems impossible until it’s done.","Nelson Mandela","Resilience"],
+["Fall seven times, stand up eight.","Japanese proverb","Resilience"],
+["In the middle of difficulty lies opportunity.","Albert Einstein","Resilience"],
+["Courage is not the absence of fear, but the triumph over it.","Nelson Mandela","Resilience"],
+["A smooth sea never made a skilled sailor.","Proverb","Resilience"],
+["Nothing in life is to be feared, it is only to be understood.","Marie Curie","Resilience"],
+["No one can make you feel inferior without your consent.","Eleanor Roosevelt","Resilience"],
+["Do what you can, with what you have, where you are.","Theodore Roosevelt","Life"],
+["The unexamined life is not worth living.","Socrates","Life"],
+["Not all those who wander are lost.","J.R.R. Tolkien","Life"],
+["Happiness depends upon ourselves.","Aristotle","Life"],
+["Be the change you wish to see in the world.","Mahatma Gandhi","Life"],
+["Our greatest glory is not in never falling, but in rising every time we fall.","Confucius","Life"],
+["What we think, we become.","Buddha","Mindfulness"],
+["You have power over your mind, not outside events. Realize this, and you will find strength.","Marcus Aurelius","Mindfulness"],
+["We suffer more often in imagination than in reality.","Seneca","Mindfulness"],
+["The present moment is the only time over which we have dominion.","Thich Nhat Hanh","Mindfulness"],
+["He who has a why to live can bear almost any how.","Friedrich Nietzsche","Mindfulness"]
+];
+const O={
+Motivation:`Begin before you feel ready.|Small steps taken daily beat big plans left waiting.|Do the hard thing first; the day gets lighter.|Your future is built by what you do today.|Progress counts, even when it is slow.|Focus on the next right action.|Show up, even on the days you don’t feel like it.|Great work is made of ordinary days done well.|Start now. Improve as you go.|Effort is the one thing fully in your control.|Make today better than yesterday, by one small thing.|Dreams need a plan and a first step.|Consistency turns average talent into excellence.|Don’t wait for motivation; build the habit.|One finished task beats ten perfect plans.|Aim high, then work steadily toward it.|Your goals are waiting for your effort.|Do it with care, and do it again tomorrow.|Every expert was once a beginner.|Choose the work that makes you proud.|Quality is a habit, not an accident.|Take the first step; the path will appear.|Be the person who finishes what they start.|Ideas matter less than the courage to act on them.|Make a little progress and be proud of it.|The harder you work, the luckier you get.|Put your best into the next hour.|Raise your standards, then meet them.|You are one decision away from a new direction.|Turn your good intentions into daily actions.|Work with purpose and the results will follow.|Today is a fresh page. Write something worth reading.|Courage to begin is half the journey.|Be early, be prepared, be kind.|Great teams are built on small promises kept.|Learn something new today.|Ask better questions and you’ll find better answers.|Finish strong, even when the end feels far.|Set a clear goal and protect your time for it.|Your effort today is a gift to your future self.|Don’t compare your start to someone else’s middle.|Stay curious; it keeps the work alive.|Let your actions speak louder than your plans.|Big results come from steady, patient work.|Turn the obstacle into your next lesson.|Break the task down, then take the first piece.|Excellence is simply caring a little more.|Make it work, then make it better.|Hard work is a quiet kind of confidence.|Commit to the process, not just the result.|Where attention goes, results grow.|Say yes to growth, even when it’s uncomfortable.|The task you avoid is often the one that matters.|Keep your promises to yourself.|Do your best and let go of the rest.|A clear mind makes a strong start.|You grow most when you stretch past your comfort.|Be reliable. It is rarer than talent.|Your work can lift someone else today.|Try, learn, adjust, repeat.|Dream big and build small.|Make room for the work you care about.|The only bad draft is the one never written.|Energy follows action.|Take pride in the details.|A good day begins with a good plan.|Own your day before it owns you.|Be so consistent that doubt has nothing to argue with.|Share your skills; teaching sharpens mastery.|Do the work you’ll thank yourself for.|Today’s effort is tomorrow’s advantage.|You can do more than you think you can.|Stay with it a little longer.|Put your heart into what you do.|Clear goals make hard days simpler.|Believe in the work, and keep going.|Make a habit of finishing.|Every task done well builds your reputation.|Think big, begin small, keep going.|Take the initiative; opportunities follow.|Speak up, step up, and follow through.|Today you can move one thing forward.|Let your discipline carry you when motivation fades.|Give your best, even when no one is watching.|Success is made of days like this one.`,
+Resilience:`Hard days make strong people.|You have survived every bad day so far.|A setback is a setup for a comeback.|Rest if you must, but do not quit.|Storms pass, and you grow roots in them.|Failure is feedback, not a verdict.|Keep going; you are closer than you think.|Courage is often just trying again tomorrow.|Pressure shapes you; it does not have to break you.|You are stronger than the problem in front of you.|Every mistake teaches a lesson worth keeping.|Get up one more time than you fall.|Difficult roads often lead to beautiful places.|Patience is strength in slow motion.|You can begin again at any moment.|Your struggles are building your strength.|Bend, adapt, and keep growing.|A hard season does not last forever.|Fear shrinks when you face it.|Be gentle with yourself and keep moving.|Resilience is a skill you practice daily.|The comeback is always stronger than the setback.|Don’t let one bad day write your whole story.|Keep your head up and your steps steady.|Some of your best chapters start after a hard one.|Calm is a superpower in a crisis.|When it gets heavy, take it one hour at a time.|Turn the pain into purpose.|Strength grows in the moments you want to quit.|A clear next step beats a perfect plan.|Mistakes mean you are trying.|You have more courage than you realize.|Tough times teach what comfort cannot.|Let the challenge sharpen you.|You don’t need to be fearless, only willing.|Hold on; better days are coming.|Pause, breathe, and continue.|Disappointment is a detour, not a dead end.|Learn from yesterday and move on lighter.|You are allowed to rest and to rise again.|Strong minds stay steady under pressure.|Every obstacle holds a hidden lesson.|Try again, with what you learned.|Grit is quiet and stubborn and enough.|What feels like an ending may be a turning point.|Tell yourself: I can handle this.|Doubt is normal; stopping is optional.|Keep walking, even slowly.|Resist the urge to quit on a hard day.|Your story is not over yet.|When plans fall apart, adapt and move forward.|Challenges reveal what you are made of.|Rebuild with what you have learned.|Each small win is proof you can continue.|Face the day with steady hands.|Troubles are temporary, character is permanent.|Be brave enough to ask for help.|You can carry this, one step at a time.|Everything gets easier once you start.|Perseverance turns the impossible into the done.|Don’t quit before the breakthrough.|Keep a calm heart in a noisy world.|Let go of what you can’t control.|Fall forward and learn as you go.|Resilience means recovering, not never falling.|Let today’s difficulty become tomorrow’s story of strength.|Courage is choosing to continue.|Find the lesson and leave the weight.|Hard work and patience outlast bad luck.|Turn criticism into a tool.|A tough day is just a day.|Your comeback starts with one small action.|You are not behind; you are on your own path.|Stay steady when the road gets rough.|Lean on others; strength is shared.|You’ve done hard things before. Do one more.|No storm lasts forever.|Breathe, reset, and begin again.|Keep faith in the long road.|Overcome the day, then rest well.|Your effort matters, even when it goes unseen.|Choose hope over worry.|Mistakes are stepping stones.|Carry on with courage and kindness.|Brave people keep trying.`,
+Life:`Life is short; spend it on what matters.|Be kind. It costs nothing and means everything.|Choose people who lift you higher.|Simple joys are the heart of a good life.|Say thank you more often.|Time is the one gift you cannot get back.|Live in a way you’d be proud to remember.|Love what you have while working for what you want.|Good friends are life’s quiet treasures.|A kind word can change someone’s whole day.|Make memories, not just plans.|Treat everyone with respect.|Happiness grows when it is shared.|Do something kind for someone today.|Wisdom begins with listening.|Family and friends are the real wealth.|Be generous with praise and slow with blame.|Life rewards those who stay curious.|Live with purpose, laugh often, love deeply.|Keep learning, at every age.|Honesty makes life lighter.|Gratitude turns enough into plenty.|Spend time with those who make you feel at home.|Choose kindness over being right.|Every day holds something beautiful.|Forgive, and free yourself.|A good life is built one day at a time.|Take the scenic route sometimes.|Talk less, listen more.|Be someone’s reason to smile.|Small acts of care make a big difference.|Your time is precious; choose wisely.|Laugh at yourself and with others.|Live simply, give freely.|What you give to others returns to you.|Be proud of how far you have come.|Keep your word and keep your friends.|Life is better when we help each other.|Do what you love, and love who you’re with.|Let your values guide your choices.|Make peace with who you are.|Today is a good day to be grateful.|The best things in life grow slowly.|Walk your own path with an open heart.|Share a meal, share a story.|Respect is earned and returned.|Be thankful for ordinary moments.|Care for your health; it carries your dreams.|Surround yourself with honesty and warmth.|Treat people the way you hope to be treated.|Stay humble and keep growing.|Life gets richer when you give it your attention.|Find joy in the journey.|Do good quietly.|Be the calm in someone else’s day.|You are the author of your own story.|Choose joy whenever you can.|Value people over things.|Say what you mean with kindness.|Make time for what feeds your soul.|Every person you meet has something to teach.|Care deeply, but don’t carry everything.|Bring warmth to every room.|Enjoy the little things; they are the big things.|Look after your friendships as you do your goals.|A life of service is a life well lived.|Be patient with others; everyone is learning.|Live today so you can smile tomorrow.|Home is wherever love is.|Courage and kindness belong together.|Smile; it is the shortest way to connect.|Give people your full attention.|Be proud of your roots and open to new ground.|Value time with the people you love.|Choose a life of meaning over a life of noise.|Respect your own time and others’.|A grateful heart notices more.|Be a good neighbor and a good friend.|Fill your days with what you care about.|Pass on what you’ve learned.|Today’s kindness becomes tomorrow’s memory.|Appreciate who you have around you.|Life is a gift, so use it well.|Build a life you don’t need a holiday to escape.|Make the world a little better today.`,
+Mindfulness:`Breathe in calm, breathe out worry.|This moment is the only one you can use.|Slow down; you will arrive just the same.|Quiet your mind and hear your heart.|Let go of yesterday and don’t borrow tomorrow.|Notice the small things around you.|Peace begins with a single deep breath.|Be here, fully, for the next five minutes.|Pause before you react.|A still mind sees clearly.|Focus on one thing at a time.|Let your thoughts pass like clouds.|Take a short walk and clear your head.|Listen to the silence between the noise.|Calm is a choice you can make now.|You are not your worries.|Ground yourself in the present.|Drink some water, stretch, and breathe.|Peace is found in simple routines.|Rest is part of the work.|Be gentle with your thoughts today.|Anxiety shrinks when you return to the moment.|Do one thing with your full attention.|Look up from the screen and breathe.|Stillness is where clarity grows.|Enjoy your tea, your walk, your morning.|Let go of the need to be perfect.|Your breath is always home.|Let each task have your complete focus.|Don’t rush the moments that matter.|Quiet minds make wise decisions.|Wake up to what is already good.|Release what you can’t change.|Peace is a practice, not a place.|Take five slow breaths before you begin.|Notice how your body feels right now.|Be curious about your thoughts, not ruled by them.|Spend a few minutes in silence today.|Gratitude calms a busy mind.|Simplify, then breathe.|Return to the present, again and again.|Let the noise settle.|Today is already enough.|Pay attention on purpose.|Reset with a deep breath.|Choose calm over hurry.|Be kind to your mind.|Not every thought needs a reply.|Soften your shoulders and unclench your jaw.|Notice one thing you’re thankful for.|You can rest and still be productive.|Clear your desk, clear your mind.|Observe without judging.|A pause can change the whole day.|Make space between stimulus and response.|Listen deeply to someone today.|Mindful minutes make peaceful hours.|Walk slowly and notice the sky.|Let your mind rest like still water.|Your calm can steady the people around you.|Be present with the people in front of you.|One breath at a time is enough.|Stop, look, listen, begin again.|Stay close to what is real and now.|Choose peace over proving a point.|Hold your day lightly.|Make peace with the pace of your life.|Return to your breath whenever you drift.|Find stillness in the middle of the busy.|Be fully where your feet are.|Let your goals rest while you recharge.|Savor the small pleasures.|Switch off the noise and tune in to yourself.|Treat each hour as new.|Take your time, and trust the process.|Enjoy what is happening now.|Breathe before you answer.|Keep your mind open and your heart quiet.|Be patient with your own pace.|Today, do less but do it with full attention.|Real calm comes from within.|Give yourself a quiet minute.|A peaceful mind is a powerful one.|Let this breath be your whole task.|End the day with a thankful heart.`
+};
+let Q=A.slice();
+for(const c in O)O[c].split("|").forEach(t=>Q.push([t.trim(),"Daybreak",c]));
+(function(){let s=2027;const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+for(let i=Q.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[Q[i],Q[j]]=[Q[j],Q[i]]}})();
+const HUES={Motivation:["#ffd98a","#f7a36b"],Resilience:["#ffb3a0","#e0707d"],Life:["#bfe3b0","#7fc4a0"],Mindfulness:["#b9d4f2","#8fa9e8"]};
+
+const $=id=>document.getElementById(id);
+const TZ="Asia/Dubai";
+function dubaiParts(){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).forEach(x=>{p[x.type]=+x.value});return p}
+let shownDay=null;
+function showQuote(){
+  const p=dubaiParts(),dayNum=Math.floor(Date.UTC(p.year,p.month-1,p.day)/864e5);
+  if(dayNum===shownDay)return;shownDay=dayNum;
+  const q=Q[dayNum%Q.length],h=HUES[q[2]];
+  $("qtext").textContent="\u201c"+q[0]+"\u201d";
+  $("qby").textContent=q[1]==="Daybreak"?"":q[1];
+  $("when").textContent="Quote of the day";
+  document.documentElement.style.setProperty("--glow1",h[0]);document.documentElement.style.setProperty("--glow2",h[1]);
+}
+function tick(){
+  const d=new Date();
+  const t=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(d);
+  let hh="",mm="",ap="";t.forEach(x=>{if(x.type==="hour")hh=x.value;if(x.type==="minute")mm=x.value;if(x.type==="dayPeriod")ap=x.value.toUpperCase()});
+  $("time").textContent=hh+":"+mm;$("ampm").textContent=ap;
+  $("wd").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"long"}).format(d);
+  $("dm").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,day:"numeric",month:"long",year:"numeric"}).format(d);
+  showQuote();
+}
+tick();setInterval(tick,1000);
+const WMO=[[[0],"Clear sky","☀️"],[[1],"Mainly clear","🌤️"],[[2],"Partly cloudy","⛅"],[[3],"Overcast","☁️"],[[45,48],"Fog","🌫️"],[[51,53,55,56,57],"Drizzle","🌦️"],[[61,63,65,66,67],"Rain","🌧️"],[[71,73,75,77],"Snow","🌨️"],[[80,81,82],"Showers","🌦️"],[[95,96,99],"Thunderstorm","⛈️"]];
+function icon(text){const t=(text||"").toLowerCase();
+  if(/thunder|storm/.test(t))return"⛈️";if(/rain|shower|drizzle/.test(t))return"🌧️";if(/fog|haze|dust|mist|sand/.test(t))return"🌫️";
+  if(/part|few|scattered/.test(t))return"⛅";if(/cloud|overcast/.test(t))return"☁️";if(/clear|sun|fair/.test(t))return"☀️";return"⛅"}
+function paint(w){
+  $("wt").textContent=Math.round(w.temp)+"°C";$("wc").textContent=w.condition||"";$("wi").textContent=w.icon||icon(w.condition);
+  $("wh").textContent=w.high!=null?"High "+Math.round(w.high)+"°":"";$("wl").textContent=w.low!=null?"Low "+Math.round(w.low)+"°":"";
+}
+async function viaApi(){
+  const u="https://api.open-meteo.com/v1/forecast?latitude=25.2048&longitude=55.2708&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FDubai&forecast_days=1";
+  const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
+  const m=WMO.find(x=>x[0].includes(j.current.weather_code))||[0,"Fair","⛅"];
+  return{temp:j.current.temperature_2m,condition:m[1],icon:m[2],high:j.daily.temperature_2m_max[0],low:j.daily.temperature_2m_min[0]};
+}
+async function viaClaude(){
+  if(typeof claude==="undefined"||!claude.use)throw 0;
+  const s=await claude.use("sample");if(!s)throw 0;
+  const r=await s("What is the current weather in Dubai, UAE right now, and today’s forecast high and low in Celsius? Reply with ONLY a JSON object and nothing else: {\"temp\":number,\"condition\":\"two or three words\",\"high\":number,\"low\":number}",{webSearch:true,cache:false});
+  const m=r.text.match(/\{[\s\S]*\}/);const j=JSON.parse(m[0]);
+  if(typeof j.temp!=="number")throw 0;return{temp:j.temp,condition:String(j.condition||""),high:j.high,low:j.low};
+}
+async function loadWeather(){
+  try{paint(await viaApi());return}catch(e){}
+  try{paint(await viaClaude());return}catch(e){}
+  if($("wt").textContent==="--°"){$("wc").textContent="Weather unavailable"}
+}
+loadWeather();setInterval(loadWeather,30*60*1000);
+function toggleFs(){try{if(document.fullscreenElement){document.exitFullscreen()}else{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+$("fs").onclick=toggleFs;
+document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey)toggleFs()});
+</script>
+</body>
+</html>
