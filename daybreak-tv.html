@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1a22; --panel:#15262f; --ink:#eaf1f4; --muted:#93a6b2; --line:#26404d; --sun:#f2b84b; --sky:#7fc4cf;
-  --glow1:#6b4d1c; --glow2:#6b3a2a;
+  --bg:#ffffff; --panel:#fff1d2; --ink:#0a1620; --muted:#2f424d; --line:#a9b8c1; --sun:#c75a00; --sky:#0a5566;
+  --glow1:#ffe3a3; --glow2:#ffc79a;
   --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
@@ -25,19 +25,19 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(
 .left{order:3;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;padding:4.5vh 2vw 4.5vh 2vw;background:var(--bg)}
 .clock{display:flex;align-items:baseline;gap:1.4vw;font-family:var(--serif);font-weight:600;line-height:1}
 #time{font-size:min(8vw,22vh);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-#ampm{font-size:min(2.2vw,5vh);color:var(--sun);font-family:var(--sans);font-weight:500}
+#ampm{font-size:min(2.2vw,5vh);color:var(--sun);font-family:var(--sans);font-weight:600}
 #wd{font-family:var(--serif);font-weight:600;font-size:min(3vw,7vh);line-height:1.1}
-#dm{color:var(--muted);font-size:min(1.7vw,4vh);margin-top:.6vh}
+#dm{color:var(--muted);font-weight:500;font-size:min(2vw,4.6vh);margin-top:.6vh}
 .wx{display:flex;flex-wrap:wrap;align-items:center;gap:1.2vw;padding:2vh 1.4vw;border:1px solid var(--line);border-radius:1.6vw;background:var(--panel)}
 #wi{font-size:min(4vw,9vh);line-height:1}
 #wt{font-family:var(--serif);font-weight:600;font-size:min(4.2vw,9vh);line-height:1}
-#wc{font-size:min(1.5vw,3.6vh);color:var(--sky);font-weight:500;margin-top:.6vh}
-#wm{margin-left:auto;text-align:right;color:var(--muted);font-size:min(1.2vw,2.8vh);line-height:1.5}
-#wcity{color:var(--muted);font-size:min(1.1vw,2.6vh)}
+#wc{font-size:min(1.8vw,4.2vh);color:var(--sky);font-weight:600;margin-top:.6vh}
+#wm{margin-left:auto;text-align:right;color:var(--muted);font-weight:500;font-size:min(1.6vw,3.6vh);line-height:1.5}
+#wcity{color:var(--ink);font-weight:600;font-size:min(1.6vw,3.6vh)}
 .right{order:1;position:relative;display:flex;flex-direction:column;justify-content:center;padding:4vh 5vw;overflow:hidden;
   background:radial-gradient(120% 70% at 50% 120%,var(--glow2),transparent 60%),radial-gradient(80% 55% at 50% 115%,var(--glow1),transparent 65%),var(--panel)}
-#when{color:var(--muted);font-size:min(1.6vw,3.6vh);margin:0 0 2.4vh}
-#qtext{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,5vw,12vh);line-height:1.2;letter-spacing:-.01em;margin:0 0 2.8vh}
+#when{color:var(--muted);font-weight:600;font-size:min(1.9vw,4.2vh);margin:0 0 2.4vh}
+#qtext{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,5vw,12vh);line-height:1.2;letter-spacing:-.01em;margin:0 0 2.8vh}
 #qby{color:var(--sky);font-weight:500;font-size:min(2.2vw,5vh);margin:0}
 .fs{position:absolute;right:1vw;bottom:1.6vh;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);opacity:0;transition:opacity .3s;cursor:pointer;display:flex;align-items:center;justify-content:center}
 body:hover .fs,.fs:focus-visible{opacity:.7}
